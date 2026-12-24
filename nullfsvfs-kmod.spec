@@ -6,21 +6,13 @@
 %global debug_package %{nil}
 
 Name:           %{real_name}-kmod
-Version:        0.29
+Version:        0.30
 Release:        1%{?dist}
 Summary:        A virtual file system that behaves like /dev/null
 License:        GPLv3+
 URL:            https://github.com/abbbi/%{real_name}
 
 Source0:        %{url}/archive/v%{version}.tar.gz#/%{real_name}-%{version}.tar.gz
-%if 0%{?rhel} == 9
-# EL 9.4 backports the Linux 6.1 tmpfile() change, EL 9.6 the 6.3 mnt_idmap
-Patch0:         %{real_name}-el9.patch
-%endif
-%if 0%{?rhel} == 10
-# EL 10.3+ backports the Linux 6.15 inode_operations->mkdir() change
-Patch1:         %{real_name}-el10.patch
-%endif
 
 # Get the needed BuildRequires (in parts depending on what we build for):
 BuildRequires:  kmodtool
@@ -70,6 +62,10 @@ done
 %{?akmod_install}
 
 %changelog
+* Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.30-1
+- Update to 0.30.
+- Drop merged patches.
+
 * Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.29-1
 - Update to 0.29.
 - Use the correct kernel API on EL 9, fixes O_TMPFILE.
